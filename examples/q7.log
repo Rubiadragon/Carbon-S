@@ -1,0 +1,6 @@
++0000 ms  Q7  accept       deadline_ms=8192
++0016 ms  Q7  lookup       key=hit     payload=miss
++8176 ms  Q7  commit       id=0x42     p=0.25
++8192 ms  Q7  close        cursor=1    mode=ro
++8432 ms  Q7  converge     id=0x44     p=0.99
++8433 ms  Q7  write        status=EROFS

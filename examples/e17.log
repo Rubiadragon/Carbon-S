@@ -1,0 +1,6 @@
+step=0000  queue.idle    pending=0
+step=0001  replay.load   key=E17  age_cycles=2922
+step=0002  replay.scan   input_bytes=18  target_bytes=9
+step=0039  decode.done   alternatives=37
+step=0040  sink.drop     reason=expired
+step=0041  replay.load   key=E17  age_cycles=2922

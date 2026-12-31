@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carbon-S · Local Vision</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101514;color:#eff6ef;font:16px system-ui,sans-serif}
+main{width:min(94%,840px);margin:4vh auto}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{font:13px monospace;color:#a7c0b7;letter-spacing:1px}
+b{color:#c5fc8f}h1{font-size:clamp(32px,6vw,56px);margin:24px 0 16px;letter-spacing:-.05em}
+section{position:relative;display:grid;place-items:center;min-height:280px;height:min(52vh,510px);overflow:hidden;border:1px solid #43554c;border-radius:16px;background:radial-gradient(circle,#264439,transparent 60%),repeating-linear-gradient(90deg,#1c2824 0 1px,transparent 1px 32px),repeating-linear-gradient(#1c2824 0 1px,transparent 1px 32px)}
+video{position:absolute;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}
+output{position:relative;padding:14px 24px;border-radius:12px;background:#121c18de;text-align:center}
+.live{align-self:end;margin-bottom:18px;font-size:clamp(20px,4vw,36px);font-weight:bold;color:#c5fc8f}
+nav{justify-content:flex-start}button{cursor:pointer;border:1px solid #647c72;border-radius:9px;padding:12px 19px;background:transparent;color:inherit;font:inherit}
+button:first-child{background:#c5fc8f;color:#102316;font-weight:600}button:disabled{opacity:.5;cursor:wait}
+p{color:#b4c7c0;font-size:14px;line-height:1.7}footer{border-top:1px solid #36453f;margin-top:24px;padding:18px 0}
+</style>
+<main>
+<header><b>◈ CARBON-S</b><span>S0 / LOCAL VISION</span></header>
+<h1>本地实例预览</h1>
+<section><video muted playsinline></video><output aria-live="polite">等待视觉输入</output></section>
+<p>相机画面仅在本页显示，不录音、不录制、不上传。切换标签页会自动停止预览。</p>
+<nav><button id="start">启用相机</button><button id="stop" hidden>停止预览</button><button id="demo">无相机模式</button></nav>
+<footer><span id="state">STANDBY</span><span>FP16 · 128 KiB KV · v0.9.6</span></footer>
+</main>
+<script>
+const get = s => document.querySelector(s)
+const video = get('video'), message = get('output'), state = get('#state')
+const start = get('#start'), stop = get('#stop'), demo = get('#demo')
+let generation = 0
+function reset(text = '预览已停止') {
+  generation++
+  video.srcObject?.getTracks().forEach(track => track.stop())
+  video.srcObject = null
+  start.disabled = false
+  stop.hidden = true
+  state.textContent = 'STANDBY'
+  message.className = ''
+  message.textContent = text
+}
+start.onclick = async () => {
+  reset('请在浏览器中允许相机访问')
+  const id = generation
+  start.disabled = true
+  stop.hidden = false
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}, audio:false})
+    if (id !== generation || document.hidden) {
+      stream.getTracks().forEach(t => t.stop())
+      return
+    }
+    video.srcObject = stream
+    stream.getVideoTracks()[0].onended = () => { if (id === generation) reset() }
+    await video.play()
+    if (id !== generation) return
+    state.textContent = 'LOCAL • ' + video.videoWidth + ' × ' + video.videoHeight
+    message.className = 'live'
+    message.textContent = '这就是小模型。'
+  } catch {
+    if (id === generation) reset('相机不可用，请检查权限或选择无相机模式。')
+  }
+}
+stop.onclick = () => reset()
+demo.onclick = () => {
+  reset('这就是小模型。此刻正在阅读这行字。')
+  state.textContent = 'TEXT ONLY'
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) reset() })
+window.addEventListener('pagehide', () => reset())
+</script>
+</html>

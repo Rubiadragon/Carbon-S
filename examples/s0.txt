@@ -1,0 +1,9 @@
+context=32 kv_bytes=131072 resident_bytes=135232
+tokens=8192 supervised=2048 updates=16
+write=input.0 free=5 evict=-
+write=input.1 free=4 evict=-
+write=input.2 free=3 evict=-
+write=inject.0 free=2 evict=-
+write=inject.1 free=1 evict=-
+write=decode.0 free=0 evict=-
+write=decode.1 free=0 evict=input.0
