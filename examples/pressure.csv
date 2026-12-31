@@ -1,0 +1,4 @@
+inject_pages,writes,free_pages,evicted
+0,5,1,-
+1,6,0,-
+2,7,0,input.0

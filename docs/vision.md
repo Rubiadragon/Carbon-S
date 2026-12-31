@@ -1,5 +1,7 @@
 # Carbon-S · 本地视觉输入部署
 
+[English · Vision setup](vision.en.md) · [首页](../README.md)
+
 请先在仓库根目录运行 `python3 run.py`，再打开 [S0 本地控制台](http://127.0.0.1:8765/)。GitHub 文件预览页不会启动本地服务。
 
 1. 确认地址为 `127.0.0.1`，选择「启用相机」。预览只使用视频轨道。

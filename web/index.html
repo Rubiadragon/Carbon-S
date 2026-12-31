@@ -18,7 +18,7 @@ button:first-child{background:#c5fc8f;color:#102316;font-weight:600}button:disab
 p{color:#b4c7c0;font-size:14px;line-height:1.7}footer{border-top:1px solid #36453f;margin-top:24px;padding:18px 0}
 </style>
 <main>
-<header><b>◈ CARBON-S</b><span>S0 / LOCAL VISION</span></header>
+<header><b>◈ CARBON-S</b><span>S0 / LOCAL VISION</span><button id="lang" lang="en">English</button></header>
 <h1>本地实例预览</h1>
 <section><video muted playsinline></video><output aria-live="polite">等待视觉输入</output></section>
 <p>相机画面仅在本页显示，不录音、不录制、不上传。切换标签页会自动停止预览。</p>
@@ -29,8 +29,38 @@ p{color:#b4c7c0;font-size:14px;line-height:1.7}footer{border-top:1px solid #3645
 const get = s => document.querySelector(s)
 const video = get('video'), message = get('output'), state = get('#state')
 const start = get('#start'), stop = get('#stop'), demo = get('#demo')
+const labels = {
+  title: ['本地实例预览', 'Local instance preview'],
+  privacy: ['相机画面仅在本页显示，不录音、不录制、不上传。切换标签页会自动停止预览。', 'Video stays on this page. No audio, recording or uploads. Switching tabs stops the preview.'],
+  start: ['启用相机', 'Enable camera'],
+  stop: ['停止预览', 'Stop preview'],
+  demo: ['无相机模式', 'Camera-free mode'],
+  ready: ['等待视觉输入', 'Waiting for visual input'],
+  stopped: ['预览已停止', 'Preview stopped'],
+  allow: ['请在浏览器中允许相机访问', 'Allow camera access in your browser'],
+  live: ['这就是小模型。', 'Meet the small model.'],
+  error: ['相机不可用，请检查权限或选择无相机模式。', 'Camera unavailable. Check permissions or try camera-free mode.'],
+  text: ['这就是小模型。此刻正在阅读这行字。', 'Meet the small model. It’s reading this sentence.']
+}
+const toggle = get('#lang')
+let english = !/^zh/i.test(navigator.language || 'zh')
+let mode = 'ready'
+function render() {
+  const t = key => labels[key][Number(english)]
+  document.documentElement.lang = english ? 'en' : 'zh-CN'
+  toggle.textContent = english ? '简体中文' : 'English'
+  toggle.lang = english ? 'zh-CN' : 'en'
+  get('h1').textContent = t('title')
+  get('p').textContent = t('privacy')
+  start.textContent = t('start')
+  stop.textContent = t('stop')
+  demo.textContent = t('demo')
+  message.textContent = t(mode)
+}
+toggle.onclick = () => { english = !english; render() }
+render()
 let generation = 0
-function reset(text = '预览已停止') {
+function reset(next = 'stopped') {
   generation++
   video.srcObject?.getTracks().forEach(track => track.stop())
   video.srcObject = null
@@ -38,10 +68,11 @@ function reset(text = '预览已停止') {
   stop.hidden = true
   state.textContent = 'STANDBY'
   message.className = ''
-  message.textContent = text
+  mode = next
+  render()
 }
 start.onclick = async () => {
-  reset('请在浏览器中允许相机访问')
+  reset('allow')
   const id = generation
   start.disabled = true
   stop.hidden = false
@@ -57,14 +88,15 @@ start.onclick = async () => {
     if (id !== generation) return
     state.textContent = 'LOCAL • ' + video.videoWidth + ' × ' + video.videoHeight
     message.className = 'live'
-    message.textContent = '这就是小模型。'
+    mode = 'live'
+    render()
   } catch {
-    if (id === generation) reset('相机不可用，请检查权限或选择无相机模式。')
+    if (id === generation) reset('error')
   }
 }
 stop.onclick = () => reset()
 demo.onclick = () => {
-  reset('这就是小模型。此刻正在阅读这行字。')
+  reset('text')
   state.textContent = 'TEXT ONLY'
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) reset() })

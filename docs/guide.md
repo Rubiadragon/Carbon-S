@@ -1,5 +1,7 @@
 # Carbon-S ｜ 端侧部署与持续后训练指南
 
+[English · Technical guide](guide.en.md) · [首页](../README.md)
+
 `Release 0.9.6`　·　`Edge Runtime`　·　`Stateful Decoder`　·　`Reference Profile S0`
 
 Carbon-S 是一款面向端侧的多模态小模型，维护一组固定容量的解码状态。多模态编码器与检索器共享写入通道，调度器按页回收历史状态。本文给出 S0 参考配置、容量推导及合成测试轨迹，供实现侧复核。1 B = 8 bit。
