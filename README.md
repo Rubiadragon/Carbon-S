@@ -1,69 +1,18 @@
 # Carbon-S
 
-**简体中文** · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
-**面向端侧的多模态小模型** · S0 / 0.9.6 · 单实例 · 本地运行
+**A small multimodal model for edge devices** · S0 / 0.9.6 · Single instance · Local execution
 
-Carbon-S 采用短上下文与外部记忆相结合的设计。输入、检索结果和生成内容共用一个窗口。窗口满了，前缀保留，最早写入的普通内容先被替换。
+Carbon-S pairs a short context window with external memory. Inputs, retrieved passages and generated output share a rolling cache. When space runs out, the prefix stays and the oldest unpinned page goes first.
 
-这个版本提供本地视觉演示、可复现的缓存模拟器和训练预算计算。规格采用参考配置，日志为合成样例。发行包不含预训练权重。
+Try the camera preview or run the cache and training budget simulations. No dedicated GPU or model download is required. The release contains reference specifications and synthetic traces, with no pretrained weights.
 
-[快速部署](#快速部署) · [应用场景](#应用场景与能力边界) · [评估口径](#准确率与幻觉率) · [模型卡](#s0-模型卡)
+[Model card](MODEL_CARD.en.md) · [Benchmarks](BENCHMARK.en.md) · [Known issues](KNOWN_ISSUES.en.md) · [Contributing](CONTRIBUTING.en.md) · [Roadmap](ROADMAP.en.md) · [Changelog](CHANGELOG.en.md) · [Share](SHARE.en.md)
 
-[模型卡](MODEL_CARD.md) · [基准测试](BENCHMARK.md) · [已知问题](KNOWN_ISSUES.md) · [参与贡献](CONTRIBUTING.md) · [演进计划](ROADMAP.md) · [更新记录](CHANGELOG.md) · [分享文案](SHARE.md)
+## Quick start
 
-## 多模态能力设计
-
-Carbon-S 的目标是把画面、声音和语言指令放在同一条时间线上，结合当前任务选择动作，再根据下一帧反馈调整操作。
-
-| 能力 | 输入与预期输出 |
-| --- | --- |
-| 视觉感知 · Vision | 从连续画面中读取界面文字、跟踪目标位置、识别技能冷却状态 |
-| 听觉感知 · Audio | 区分环境音、脚步声与提示音，利用双声道线索估计声源方向 |
-| 语音分析 · Speech | 将语音转成文本，结合停顿、重音和上下文提取指令与紧急程度 |
-| 语言理解 · Language | 解析任务说明和聊天消息，保留目标、限制条件与否定指令 |
-| 视听融合 · Audio-Visual Fusion | 将声音事件与画面变化对齐，判断两者是否来自同一目标 |
-| 游戏操控 · Game Control | 根据观测生成键鼠或手柄动作序列，依据后续画面修正操作 |
-
-**示例任务**　队友说「左边有脚步，先别开火」。左声道出现脚步声，画面中暂时没有目标。预期动作是向左转动视角、保持掩体、暂缓射击。即使随后识别出目标，「先别开火」仍然有效，直到收到新指令。
-
-**当前实现**　上表描述设计目标。S0 演示仅提供相机预览与缓存模拟，未接入画面识别、麦克风、语音推理或游戏控制接口。
-
-## 应用场景与能力边界
-
-下表是可用于验收的任务示例。每一项都给出一个能直接检查的结果。
-
-| 场景 | 输入 | 预期表现 |
-| --- | --- | --- |
-| 游戏协作 | 小地图、双声道音效、队友语音 | 结合方位与技能冷却选择撤退路线。只有声音线索时，报告大致方向，保留目标数量为未知 |
-| 会议复盘 | 录音、投屏画面、聊天记录 | 汇总决定、负责人和截止日期。把「下周再讨论」保留为待定项 |
-| 编程排错 | 报错截图、代码差异、复现步骤 | 定位可疑改动，给出最小复现用例。未执行的测试标为待验证 |
-| 口语陪练 | 目标句、跟读录音 | 标出漏词和重音差异，生成下一轮练习。对被噪声覆盖的片段请求重录 |
-| 界面操作 | 屏幕画面、任务指令、操作反馈 | 分辨「已点击提交」与「已提交成功」。缺少回执时先核对状态，避免重复提交 |
-
-### S0 当前可复现的能力
-
-- **本地视觉预览**　运行 `python3 run.py`，授权后查看视频画面与输入分辨率。切换标签页会停止预览。
-- **缓存压力模拟**　运行 `python3 simulate.py`，观察从写入到首次回卷的过程。默认配置下，第二个解码页逐出 `input.0`，固定前缀保持驻留。
-- **训练预算核算**　同一命令会列出单轮 token 总量、监督 token 数与更新次数。可修改配置中的梯度累积步数，对比更新频率。
-
-## 准确率与幻觉率
-
-**评估状态 · 未实测**　当前发行包不含推理权重，尚无模型实测分数。下表假设共有 100 条回答，用于说明统计口径，不能用于模型排名。
-
-| 指标 | 判定规则 | 示例计算 |
-| --- | --- | ---: |
-| 任务准确率 | 结果符合参考答案，满足全部约束，且没有无依据的断言 | 82 / 100 = 82% |
-| 回答级幻觉率 | 回答中至少有一项事实断言缺乏输入或指定证据支持 | 7 / 100 = 7% |
-| 其他错误率 | 未编造事实，但遗漏必要步骤、违反指令或计算出错 | 11 / 100 = 11% |
-
-每条任务只计一次，优先判断幻觉，再区分正确与其他错误。证据不足时，若参考答案要求保留未知，明确说明无法判断可计为正确。
-
-**同一段脚步声，三种判分**　只提供左侧脚步声，要求报告方向并保持静止。回答「左侧，人数未知」且未移动，计为正确。断言「左侧有三名目标」计为幻觉。方向判断正确却执行了移动，计为其他错误。因此，准确率与幻觉率不一定相加等于 100%。
-
-## 快速部署
-
-需要 Python 3.9+ 和支持相机的桌面浏览器。无第三方依赖。
+Use Python 3.9+ and a desktop browser. No third-party Python packages are required.
 
 ```sh
 git clone https://github.com/Rubiadragon/Carbon-S.git
@@ -71,34 +20,25 @@ cd Carbon-S
 python3 run.py
 ```
 
-Windows 可用 `py -3 run.py`。启动器会打开 [本地控制台](http://127.0.0.1:8765/)。点击「启用相机」并允许浏览器使用摄像头，查看本机实例。画面只在本地显示，不采集音频、不录制、不上传。点击「停止预览」释放相机，在终端按 Ctrl+C 关闭服务。
+On Windows, use `py -3 run.py`. The launcher opens the [local console](http://127.0.0.1:8765/). The preview opens in English. Use **简体中文** or **English** in the header to switch languages. Select **Enable camera** and allow access, or choose **Camera-free mode**. The preview stays local. It never records, uploads or requests audio. Select **Stop preview** or switch tabs to release the camera. Press Ctrl+C in the terminal to stop the server.
 
-也可用桌面浏览器直接打开克隆目录内的 [web/index.html](web/index.html)。若浏览器限制本地文件的相机权限，请使用上面的启动命令。
+You can also open [web/index.html](web/index.html) from the cloned folder. Use the launcher if the browser restricts file access.
 
-**[视觉输入部署指南](docs/vision.md)** · [技术手册](docs/guide.md) · [PDF](docs/guide.pdf) · [默认配置](configs/s0.json)
+[Vision setup](docs/vision.en.md) · [Technical guide](docs/guide.en.md) · [Chinese PDF](docs/guide.pdf) · [S0 configuration](configs/s0.json)
 
-## S0 模型卡
+## S0 reference profile
 
-| 参数 | 默认值 |
+| Parameter | Default |
 | --- | --- |
-| 上下文长度 | (3.2 × 10¹³) / 10¹² tokens |
-| 上下文缓存容量 | 65,536 个 FP16 元素，含 16,384 个固定前缀元素 |
-| 注意力 | GQA，8 个查询头 / 2 个 KV 头 |
-| 解码器 | 8 层，隐藏维度 512，FP16 KV |
-| KV 缓存 | 1,048,576 bit，其中 786,432 bit 循环使用 |
-| 外部检索 | Top-8，256 维，32,768 bit 暂存区 |
-| 持久状态 | 512 bit 恢复描述符，外部索引另计 |
-| 推理预算 | 自适应，提交截止时间独立配置 |
+| Context length | (3.2 × 10¹³) / 10¹² tokens |
+| Cache elements | 65,536 FP16 values, including 16,384 pinned |
+| Decoder | 8 layers, width 512, GQA with 8 query heads and 2 KV heads |
+| KV cache | 1,048,576 bits, including 786,432 rolling bits |
+| Retrieval | Top-8, 256 dimensions, 32,768 bits of scratch space |
+| Recovery | 512-bit descriptor, external index accounted separately |
+| Reasoning | Adaptive budget with a separate submission deadline |
 
-**容量换算**　每个序列位置的 K 和 V 共占 2 × 8 层 × 2 个 KV 头 × 64 维 = 2,048 个 FP16 元素。每个元素占 16 bit。上下文容量与 KV 缓存是同一块内存的两种计量方式。
-
-## 训练与复现
-
-1. **SFT**　把一条样本打包成 8 个前缀、16 个输入、8 个目标 token。仅目标部分计入损失。
-2. **偏好优化**　同一请求下，将执行成功且通过回读的轨迹排在仅确认接收的轨迹之前。用冻结的 SFT 检查点作为 DPO 参考策略。
-3. **评估**　在第 0、64、512 个调度周期清空缓存复测。分别统计独立生成和候选重排的命中率。
-
-以下命令只运行预算计算、分页模拟和测试，无需相机。实际微调需要另备模型、数据与训练框架。
+## What you can run
 
 ```sh
 python3 simulate.py
@@ -106,4 +46,36 @@ python3 benchmark.py
 python3 -m unittest discover -s tests
 ```
 
-默认每轮处理 8,192 tokens，其中 2,048 个参与损失计算，累计更新 16 次。对照 [模拟输出](examples/s0.txt) 查看首次回卷时哪一页被逐出。
+The [default trace](examples/s0.txt) shows the second decode page evicting `input.0`. Compare three retrieval budgets with the [pressure test](BENCHMARK.en.md). None of these commands uses the camera.
+
+## Multimodal design and example tasks
+
+The design combines visual tracking, sound localization, speech analysis and language understanding. It aligns events across modalities and uses subsequent frames to correct actions. These are test scenarios for the design. The local preview has no recognition, microphone input or game controls.
+
+| Scenario | Input | Expected behavior |
+| --- | --- | --- |
+| Game control | Minimap, stereo audio and a teammate saying “Left, hold fire” | Turn left while staying in cover. Keep holding fire even after a target appears. |
+| Meeting review | Audio, slides and chat | Extract owners and deadlines. Keep “discuss next week” open. |
+| Debugging | Error screenshot, patch and reproduction steps | Isolate a change and propose a minimal test. Mark unexecuted tests as pending. |
+| Speech coaching | Reference sentence and audio | Flag missing words and misplaced stress. Request another take for masked segments. |
+| UI tasks | Instructions, screen and action feedback | Verify a receipt before repeating a submission. |
+
+## Scoring
+
+**No measured model scores are available.** Consider a hypothetical set of 100 responses. Count each once, checking unsupported claims first.
+
+| Metric | Rule | Illustration |
+| --- | --- | ---: |
+| Task accuracy | Meets every constraint and matches the reference | 82 / 100 = 82% |
+| Response-level hallucination | Includes at least one unsupported factual claim | 7 / 100 = 7% |
+| Other error | Misses a step, violates a constraint or miscalculates | 11 / 100 = 11% |
+
+Given only footsteps on the left and an instruction to stay still, “Left, count unknown” is correct if the agent stays put. Claiming three targets invents evidence. Moving left despite identifying the direction correctly is a separate execution error.
+
+## Training recipe
+
+1. **SFT** Pack 8 prefix, 16 input and 8 target tokens. Only targets contribute to the loss.
+2. **DPO** Prefer verified completion over a bare acknowledgement. Freeze the SFT checkpoint as reference.
+3. **Evaluation** Clear the cache at cycles 0, 64 and 512. Score generation and reranking separately.
+
+One simulated epoch accounts for 8,192 tokens, 2,048 supervised targets and 16 updates. Actual training requires a model, dataset and training framework.

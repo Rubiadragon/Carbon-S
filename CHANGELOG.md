@@ -1,6 +1,6 @@
 # 更新记录
 
-[首页](README.md) · [English](CHANGELOG.en.md)
+[首页](README.zh-CN.md) · [English](CHANGELOG.en.md)
 
 ## 文档与工具更新 · S0 0.9.6
 

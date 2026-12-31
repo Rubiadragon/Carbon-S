@@ -1,6 +1,6 @@
 # Carbon-S ｜ 端侧部署与持续后训练指南
 
-[English · Technical guide](guide.en.md) · [首页](../README.md)
+[English · Technical guide](guide.en.md) · [首页](../README.zh-CN.md)
 
 `Release 0.9.6`　·　`Edge Runtime`　·　`Stateful Decoder`　·　`Reference Profile S0`
 

@@ -1,6 +1,6 @@
 # Contributing samples and evaluations
 
-[Home](README.en.md) · [简体中文](CONTRIBUTING.md)
+[Home](README.md) · [简体中文](CONTRIBUTING.md)
 
 Pull requests in English or Chinese are welcome. Collaborative training starts with shared examples. This repository runs no central data collector or weight update service.
 

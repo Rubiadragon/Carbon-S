@@ -1,6 +1,6 @@
 # Carbon-S · Deployment and post-training guide
 
-[简体中文](guide.md) · [Home](../README.en.md) · S0 / 0.9.6
+[简体中文](guide.md) · [Home](../README.md) · S0 / 0.9.6
 
 ## 1. Resident state
 

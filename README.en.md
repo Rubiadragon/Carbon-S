@@ -1,6 +1,6 @@
 # Carbon-S
 
-[简体中文](README.md) · **English**
+**English** · [简体中文](README.zh-CN.md)
 
 **A small multimodal model for edge devices** · S0 / 0.9.6 · Single instance · Local execution
 
@@ -20,7 +20,7 @@ cd Carbon-S
 python3 run.py
 ```
 
-On Windows, use `py -3 run.py`. The launcher opens the [local console](http://127.0.0.1:8765/). Select **Enable camera** and allow access, or choose **Camera-free mode**. The preview stays local. It never records, uploads or requests audio. Select **Stop preview** or switch tabs to release the camera. Press Ctrl+C in the terminal to stop the server.
+On Windows, use `py -3 run.py`. The launcher opens the [local console](http://127.0.0.1:8765/). The preview opens in English. Use **简体中文** or **English** in the header to switch languages. Select **Enable camera** and allow access, or choose **Camera-free mode**. The preview stays local. It never records, uploads or requests audio. Select **Stop preview** or switch tabs to release the camera. Press Ctrl+C in the terminal to stop the server.
 
 You can also open [web/index.html](web/index.html) from the cloned folder. Use the launcher if the browser restricts file access.
 

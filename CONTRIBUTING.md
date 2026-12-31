@@ -1,6 +1,6 @@
 # 参与联合评估与训练样本设计
 
-[首页](README.md) · [English](CONTRIBUTING.en.md)
+[首页](README.zh-CN.md) · [English](CONTRIBUTING.en.md)
 
 欢迎用中文或英文提交 PR。联合训练目前从共同编写样本开始，仓库没有集中收集数据或更新权重的服务。
 

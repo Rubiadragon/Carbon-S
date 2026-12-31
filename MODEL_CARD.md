@@ -1,6 +1,6 @@
 # Carbon-S · S0 模型卡
 
-[首页](README.md) · [English](MODEL_CARD.en.md)
+[首页](README.zh-CN.md) · [English](MODEL_CARD.en.md)
 
 **类型**　端侧多模态小模型设计与本地演示。适合讲解分页缓存、检索开销和训练预算。无预训练权重或真实训练语料。
 

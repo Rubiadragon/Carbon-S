@@ -1,6 +1,6 @@
 # 已知问题与运行记录
 
-[首页](README.md) · [English](KNOWN_ISSUES.en.md)
+[首页](README.zh-CN.md) · [English](KNOWN_ISSUES.en.md)
 
 以下编号属于 S0 设计记录。只有标注了复现命令的条目对应本仓库可运行的模拟。
 

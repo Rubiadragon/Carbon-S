@@ -1,6 +1,6 @@
 # Changelog
 
-[Home](README.en.md) · [简体中文](CHANGELOG.md)
+[Home](README.md) · [简体中文](CHANGELOG.md)
 
 ## Documentation and tools · S0 0.9.6
 

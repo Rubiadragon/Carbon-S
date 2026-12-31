@@ -1,6 +1,6 @@
 # 社区分享文案
 
-[首页](README.md) · [English](SHARE.en.md)
+[首页](README.zh-CN.md) · [English](SHARE.en.md)
 
 ## 项目介绍
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carbon-S · Local Vision</title>
@@ -18,11 +18,11 @@ button:first-child{background:#c5fc8f;color:#102316;font-weight:600}button:disab
 p{color:#b4c7c0;font-size:14px;line-height:1.7}footer{border-top:1px solid #36453f;margin-top:24px;padding:18px 0}
 </style>
 <main>
-<header><b>◈ CARBON-S</b><span>S0 / LOCAL VISION</span><button id="lang" lang="en">English</button></header>
-<h1>本地实例预览</h1>
-<section><video muted playsinline></video><output aria-live="polite">等待视觉输入</output></section>
-<p>相机画面仅在本页显示，不录音、不录制、不上传。切换标签页会自动停止预览。</p>
-<nav><button id="start">启用相机</button><button id="stop" hidden>停止预览</button><button id="demo">无相机模式</button></nav>
+<header><b>◈ CARBON-S</b><span>S0 / LOCAL VISION</span><button id="lang" lang="zh-CN">简体中文</button></header>
+<h1>Local instance preview</h1>
+<section><video muted playsinline></video><output aria-live="polite">Waiting for visual input</output></section>
+<p>Video stays on this page. No audio, recording or uploads. Switching tabs stops the preview.</p>
+<nav><button id="start">Enable camera</button><button id="stop" hidden>Stop preview</button><button id="demo">Camera-free mode</button></nav>
 <footer><span id="state">STANDBY</span><span>FP16 · 1,048,576 bit KV · v0.9.6</span></footer>
 </main>
 <script>
@@ -43,7 +43,7 @@ const labels = {
   text: ['这就是小模型。此刻正在阅读这行字。', 'Meet the small model. It’s reading this sentence.']
 }
 const toggle = get('#lang')
-let english = !/^zh/i.test(navigator.language || 'zh')
+let english = true
 let mode = 'ready'
 function render() {
   const t = key => labels[key][Number(english)]

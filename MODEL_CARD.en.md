@@ -1,6 +1,6 @@
 # Carbon-S · S0 model card
 
-[Home](README.en.md) · [简体中文](MODEL_CARD.md)
+[Home](README.md) · [简体中文](MODEL_CARD.md)
 
 **Type**　An edge multimodal model design and local demo for exploring paged caches, retrieval costs and training budgets. No pretrained weights or real training corpus are included.
 

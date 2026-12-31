@@ -24,9 +24,13 @@ class Documentation(unittest.TestCase):
     def test_language_pairs(self):
         for base in (ROOT, ROOT / "docs"):
             for page in base.glob("*.md"):
-                if not page.name.endswith(".en.md"):
+                if not page.name.startswith("README.") and not page.name.endswith(".en.md"):
                     self.assertTrue(page.with_suffix(".en.md").is_file(), page)
-        for file in ("README.md", "README.en.md"):
+        home = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(home, (ROOT / "README.en.md").read_text(encoding="utf-8"))
+        self.assertIn("[简体中文](README.zh-CN.md)", home)
+        self.assertIn("[English](README.md)", (ROOT / "README.zh-CN.md").read_text(encoding="utf-8"))
+        for file in ("README.md", "README.zh-CN.md"):
             text = (ROOT / file).read_text(encoding="utf-8")
             for item in ("10¹³", "10¹²", "1,048,576", "8,192", "2,048", "python3 run.py"):
                 self.assertIn(item, text)

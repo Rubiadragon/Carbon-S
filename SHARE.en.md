@@ -1,6 +1,6 @@
 # Community posts
 
-[Home](README.en.md) · [简体中文](SHARE.md)
+[Home](README.md) · [简体中文](SHARE.md)
 
 ## Project introduction
 

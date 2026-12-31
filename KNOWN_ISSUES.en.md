@@ -1,6 +1,6 @@
 # Known issues and runtime notes
 
-[Home](README.en.md) · [简体中文](KNOWN_ISSUES.md)
+[Home](README.md) · [简体中文](KNOWN_ISSUES.md)
 
 IDs refer to the S0 design log. Entries with a reproduction command can be run in this repository.
 
